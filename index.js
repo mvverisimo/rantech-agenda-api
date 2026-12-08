@@ -28,6 +28,22 @@ const agendamentos = [
 
 let proximoId = 3;
 
+const agendamentosIniciais = agendamentos.map((item) => ({
+  ...item
+}));
+
+function restaurarAgendamentos() {
+  agendamentos.splice(
+    0,
+    agendamentos.length,
+    ...agendamentosIniciais.map((item) => ({ ...item }))
+  );
+
+  proximoId = 3;
+}
+
+app.locals.restaurarAgendamentos = restaurarAgendamentos;
+
 // Verificar se a data está no formato AAAA-MM-DD e existe no calendário
 function dataEhValida(texto) {
   if (typeof texto !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(texto)) {
