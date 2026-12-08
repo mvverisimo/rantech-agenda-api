@@ -1,5 +1,6 @@
 
 const express = require("express");
+const dataEhValida = require("./validacoes");
 
 const app = express();
 const porta = 3000;
@@ -43,20 +44,6 @@ function restaurarAgendamentos() {
 }
 
 app.locals.restaurarAgendamentos = restaurarAgendamentos;
-
-// Verificar se a data está no formato AAAA-MM-DD e existe no calendário
-function dataEhValida(texto) {
-  if (typeof texto !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(texto)) {
-    return false;
-  }
-
-  const dataConvertida = new Date(`${texto}T00:00:00Z`);
-
-  return (
-    !Number.isNaN(dataConvertida.getTime()) &&
-    dataConvertida.toISOString().slice(0, 10) === texto
-  );
-}
 
 // Verificar funcionamento da API
 app.get("/", (req, res) => {
