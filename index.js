@@ -112,12 +112,7 @@ app.post("/agendamentos", (req, res) => {
   const novoHorario = horario.trim();
 
   // Validar data e horário
-  const dataInformada = new Date(`${novaData}T00:00:00Z`);
-
-  const dataValida =
-    /^\d{4}-\d{2}-\d{2}$/.test(novaData) &&
-    !Number.isNaN(dataInformada.getTime()) &&
-    dataInformada.toISOString().slice(0, 10) === novaData;
+  const dataValida = dataEhValida(novaData);
 
   const horarioValido =
     /^([01]\d|2[0-3]):[0-5]\d$/.test(novoHorario);
