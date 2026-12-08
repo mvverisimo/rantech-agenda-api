@@ -21,13 +21,13 @@ O projeto simula o gerenciamento de agendamentos de uma barbearia, permitindo co
 - Listar os agendamentos cadastrados.
 - Consultar um agendamento pelo ID.
 - Retornar erro 404 quando o registro não for encontrado.
+- Filtrar agendamentos por data.
 
 **Planejadas:**
 
 - Criar novos agendamentos.
 - Evitar conflitos de horários.
 - Cancelar agendamentos.
-- Filtrar agendamentos por data.
 
 ## Como executar
 
@@ -48,6 +48,7 @@ A API poderá ser acessada em `http://localhost:3000`.
 |---|---|---|
 | GET | `/` | Verifica o funcionamento da API |
 | GET | `/agendamentos` | Lista os agendamentos |
+| GET | `/agendamentos?data=AAAA-MM-DD` | Lista os agendamentos de uma data |
 | GET | `/agendamentos/:id` | Consulta um agendamento específico |
 
 Os dados são armazenados temporariamente em memória, sem banco de dados persistente nesta etapa.

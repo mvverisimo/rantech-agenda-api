@@ -197,3 +197,39 @@ test("PATCH /agendamentos/999999/cancelar retorna 404", async () => {
   });
 });
 
+
+test("GET /agendamentos?data= filtra agendamentos pela data", async () => {
+  await testarAPI(async (url) => {
+    const resposta = await fetch(`${url}/agendamentos?data=2026-12-01`);
+    const dados = await resposta.json();
+
+    assert.equal(resposta.status, 200);
+    assert.ok(dados.length > 0);
+    assert.ok(dados.every((item) => item.data === "2026-12-01"));
+  });
+});
+
+
+test("GET /agendamentos?data= sem agendamentos retorna lista vazia", async () => {
+  await testarAPI(async (url) => {
+    const resposta = await fetch(`${url}/agendamentos?data=2030-01-01`);
+    const dados = await resposta.json();
+
+    assert.equal(resposta.status, 200);
+    assert.deepEqual(dados, []);
+  });
+});
+
+
+test("GET /agendamentos?data= com data invalida retorna 400", async () => {
+  await testarAPI(async (url) => {
+    const resposta = await fetch(`${url}/agendamentos?data=01-12-2026`);
+    const dados = await resposta.json();
+
+    assert.equal(resposta.status, 400);
+    assert.equal(
+      dados.mensagem,
+      "Data inválida. Use o formato AAAA-MM-DD"
+    );
+  });
+});
