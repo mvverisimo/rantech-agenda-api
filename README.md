@@ -15,13 +15,22 @@ O projeto simula o gerenciamento de agendamentos de uma barbearia, permitindo co
 
 ## Funcionalidades
 
-**Implementadas na etapa de consultas:**
+**Implementadas:**
 
 - Verificar se a API está funcionando.
 - Listar os agendamentos cadastrados.
 - Consultar um agendamento pelo ID.
-- Retornar erro 404 quando o registro não for encontrado.
+- Criar novos agendamentos com validação dos campos obrigatórios.
+- Cancelar agendamentos.
+- Retornar erro 404 quando um agendamento não for encontrado.
 - Filtrar agendamentos por data.
+- Executar testes automatizados para validar os endpoints.
+
+**Melhorias futuras:**
+
+- Implementar persistência dos dados em banco de dados.
+- Ampliar as validações de conflitos de horários.
+- Adicionar novos cenários aos testes automatizados.
 
 **Planejadas:**
 
@@ -62,18 +71,7 @@ Os dados são armazenados temporariamente em memória, sem banco de dados persis
 
 ## Trabalho colaborativo
 
-O projeto também será desenvolvido com a participação de outro integrante da equipe.
-
-A contribuição deverá seguir este processo:
-
-1. Clonar o repositório.
-2. Acessar e atualizar a branch `develop`.
-3. Criar uma branch específica para a funcionalidade.
-4. Desenvolver e testar as alterações.
-5. Registrar commits com mensagens claras.
-6. Enviar a branch para o GitHub.
-7. Abrir um Pull Request com destino à `develop`.
-8. Aguardar a revisão e aprovação antes da integração.
+Um colega contribuiu com a implementação de filtro por data, testes e atualização do README. A contribuição foi revisada, aprovada e integrada à develop por Pull Request. O Pull Request final foi revisado e mesclado na master.
 
 ### Funcionalidade destinada ao colaborador
 
