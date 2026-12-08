@@ -1,5 +1,6 @@
 
 const express = require("express");
+const dataEhValida = require("./validacoes");
 
 const app = express();
 const porta = 3000;
@@ -28,19 +29,21 @@ const agendamentos = [
 
 let proximoId = 3;
 
-// Verificar se a data está no formato AAAA-MM-DD e existe no calendário
-function dataEhValida(texto) {
-  if (typeof texto !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(texto)) {
-    return false;
-  }
+const agendamentosIniciais = agendamentos.map((item) => ({
+  ...item
+}));
 
-  const dataConvertida = new Date(`${texto}T00:00:00Z`);
-
-  return (
-    !Number.isNaN(dataConvertida.getTime()) &&
-    dataConvertida.toISOString().slice(0, 10) === texto
+function restaurarAgendamentos() {
+  agendamentos.splice(
+    0,
+    agendamentos.length,
+    ...agendamentosIniciais.map((item) => ({ ...item }))
   );
+
+  proximoId = 3;
 }
+
+app.locals.restaurarAgendamentos = restaurarAgendamentos;
 
 // Verificar funcionamento da API
 app.get("/", (req, res) => {
@@ -112,12 +115,7 @@ app.post("/agendamentos", (req, res) => {
   const novoHorario = horario.trim();
 
   // Validar data e horário
-  const dataInformada = new Date(`${novaData}T00:00:00Z`);
-
-  const dataValida =
-    /^\d{4}-\d{2}-\d{2}$/.test(novaData) &&
-    !Number.isNaN(dataInformada.getTime()) &&
-    dataInformada.toISOString().slice(0, 10) === novaData;
+  const dataValida = dataEhValida(novaData);
 
   const horarioValido =
     /^([01]\d|2[0-3]):[0-5]\d$/.test(novoHorario);
