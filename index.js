@@ -28,6 +28,20 @@ const agendamentos = [
 
 let proximoId = 3;
 
+// Verificar se a data está no formato AAAA-MM-DD e existe no calendário
+function dataEhValida(texto) {
+  if (typeof texto !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(texto)) {
+    return false;
+  }
+
+  const dataConvertida = new Date(`${texto}T00:00:00Z`);
+
+  return (
+    !Number.isNaN(dataConvertida.getTime()) &&
+    dataConvertida.toISOString().slice(0, 10) === texto
+  );
+}
+
 // Verificar funcionamento da API
 app.get("/", (req, res) => {
   res.json({
@@ -35,9 +49,25 @@ app.get("/", (req, res) => {
   });
 });
 
-// Listar todos os agendamentos
+// Listar agendamentos, com filtro opcional por data
 app.get("/agendamentos", (req, res) => {
-  res.json(agendamentos);
+  const { data } = req.query;
+
+  if (data === undefined) {
+    return res.json(agendamentos);
+  }
+
+  if (!dataEhValida(data)) {
+    return res.status(400).json({
+      mensagem: "Data inválida. Use o formato AAAA-MM-DD"
+    });
+  }
+
+  const agendamentosDoDia = agendamentos.filter(
+    (item) => item.data === data
+  );
+
+  return res.json(agendamentosDoDia);
 });
 
 // Consultar agendamento pelo ID
