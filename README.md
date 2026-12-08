@@ -32,12 +32,6 @@ O projeto simula o gerenciamento de agendamentos de uma barbearia, permitindo co
 - Ampliar as validações de conflitos de horários.
 - Adicionar novos cenários aos testes automatizados.
 
-**Planejadas:**
-
-- Criar novos agendamentos.
-- Evitar conflitos de horários.
-- Cancelar agendamentos.
-
 ## Como executar
 
 É necessário ter Node.js e npm instalados.
