@@ -76,3 +76,11 @@ A funcionalidade deve manter o comportamento atual da listagem quando nenhuma da
 ## Objetivo acadêmico
 
 Demonstrar a utilização prática de Git, GitHub, Git Flow, commits, branches, Pull Requests, revisão de código e colaboração entre desenvolvedores.
+
+## Limitações atuais
+
+Os agendamentos são armazenados temporariamente em memória.
+
+Ao reiniciar o servidor, os novos agendamentos são perdidos e os dados iniciais são restaurados.
+
+Como melhoria futura, recomenda-se implementar um banco de dados para garantir a persistência das informações.
